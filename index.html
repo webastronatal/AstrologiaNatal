@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Carta Natal</title>
+    <script src="https://cdn.jsdelivr.net/npm/moment@2.29.4/moment.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/moment-timezone@0.5.45/builds/moment-timezone-with-data.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/astrology-js@1.1.0/dist/astrology.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Generador de Carta Natal</h1>
+
+        <form id="natalForm">
+            <div class="form-group">
+                <label>Fecha de nacimiento:</label>
+                <input type="date" id="birthDate" required>
+            </div>
+
+            <div class="form-group time-group">
+                <div>
+                    <label>Hora:</label>
+                    <input type="number" id="hh" min="0" max="23" placeholder="HH" required>
+                </div>
+                <div>
+                    <label>Minutos:</label>
+                    <input type="number" id="mm" min="0" max="59" placeholder="MM" required>
+                </div>
+                <div>
+                    <label>Segundos:</label>
+                    <input type="number" id="ss" min="0" max="59" placeholder="SS" value="0">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Lugar de nacimiento:</label>
+                <input type="text" id="place" placeholder="ej: Madrid, España" required>
+                <small>Escribe ciudad + país para geocodificación precisa</small>
+            </div>
+
+            <button type="submit">Generar Carta Natal</button>
+        </form>
+
+        <div id="result">
+            <div id="paper"></div>
+            <div id="info"></div>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
